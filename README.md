@@ -1,8 +1,6 @@
 # Hugging Face Inference
 
-Accès unifié à des milliers de modèles ouverts
-
-_Intégration Hugging Face Inference Providers pour Gladys Assistant._
+Unified access to thousands of open models, as the AI provider of Gladys Assistant (cloud).
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
