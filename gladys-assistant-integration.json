@@ -1,179 +1,182 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "ai",
   "name": "Hugging Face Inference",
   "description": {
-    "en": "Accès unifié à des milliers de modèles ouverts",
-    "fr": "Intégration Hugging Face Inference Providers pour Gladys Assistant.",
-    "de": "Hugging Face Inference Providers-Integration für Gladys Assistant.",
-    "es": "Integración de Hugging Face Inference Providers para Gladys Assistant."
+    "en": "Use thousands of open models from Hugging Face as Gladys' AI assistant.",
+    "fr": "Des milliers de modèles ouverts Hugging Face comme assistant IA de Gladys.",
+    "de": "Tausende offene Hugging-Face-Modelle als KI-Assistent für Gladys nutzen.",
+    "es": "Miles de modelos abiertos de Hugging Face como asistente de IA de Gladys."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-hugging-face-inference-providers:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hugging-face-inference-providers/main/cover.png",
   "categories": ["assistants"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create a Hugging Face access token with the permission to call Inference Providers, paste it below, then select this integration in the AI settings of Gladys. Every chat message and the states of your devices are sent to Hugging Face and its providers.",
+        "fr": "Créez un jeton d'accès Hugging Face autorisé à appeler les Inference Providers, collez-le ci-dessous, puis sélectionnez cette intégration dans les réglages IA de Gladys. Chaque message du chat et les états de vos appareils sont envoyés à Hugging Face et à ses fournisseurs.",
+        "de": "Erstellen Sie ein Hugging-Face-Zugriffstoken mit der Berechtigung für Inference Providers, fügen Sie es unten ein und wählen Sie diese Integration in den KI-Einstellungen von Gladys aus. Jede Chat-Nachricht und die Zustände Ihrer Geräte werden an Hugging Face und dessen Anbieter gesendet.",
+        "es": "Cree un token de acceso de Hugging Face con permiso para Inference Providers, péguelo abajo y seleccione esta integración en los ajustes de IA de Gladys. Cada mensaje del chat y los estados de sus dispositivos se envían a Hugging Face y a sus proveedores."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
-    },
-    {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
-      },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "url": "https://huggingface.co/settings/tokens",
+          "label": {
+            "en": "Create an access token",
+            "fr": "Créer un jeton d'accès",
+            "de": "Zugriffstoken erstellen",
+            "es": "Crear un token de acceso"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "url": "https://huggingface.co/models?inference_provider=all&other=conversational",
+          "label": {
+            "en": "Browse compatible models",
+            "fr": "Parcourir les modèles compatibles",
+            "de": "Kompatible Modelle ansehen",
+            "es": "Ver modelos compatibles"
+          }
         }
       ]
-    }
-  ],
-  "scene_actions": [
+    },
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "Access token",
+        "fr": "Jeton d'accès",
+        "de": "Zugriffstoken",
+        "es": "Token de acceso"
       },
-      "timeout_seconds": 15,
-      "fields": [
+      "description": {
+        "en": "Hugging Face token (starts with hf_).",
+        "fr": "Jeton Hugging Face (commence par hf_).",
+        "de": "Hugging-Face-Token (beginnt mit hf_).",
+        "es": "Token de Hugging Face (empieza por hf_)."
+      },
+      "placeholder": { "en": "hf_...", "fr": "hf_...", "de": "hf_...", "es": "hf_..." },
+      "required": true
+    },
+    {
+      "key": "model",
+      "type": "string",
+      "label": { "en": "Model", "fr": "Modèle", "de": "Modell", "es": "Modelo" },
+      "description": {
+        "en": "Model id on Hugging Face. It must support chat and, to control devices, tool calling.",
+        "fr": "Identifiant du modèle sur Hugging Face. Il doit gérer le chat et, pour piloter les appareils, les appels d'outils.",
+        "de": "Modell-ID auf Hugging Face. Es muss Chat und, zur Gerätesteuerung, Tool-Aufrufe unterstützen.",
+        "es": "ID del modelo en Hugging Face. Debe admitir chat y, para controlar dispositivos, llamadas a herramientas."
+      },
+      "placeholder": {
+        "en": "e.g. meta-llama/Llama-3.3-70B-Instruct",
+        "fr": "ex. meta-llama/Llama-3.3-70B-Instruct",
+        "de": "z. B. meta-llama/Llama-3.3-70B-Instruct",
+        "es": "p. ej. meta-llama/Llama-3.3-70B-Instruct"
+      },
+      "required": true,
+      "default": "meta-llama/Llama-3.3-70B-Instruct"
+    },
+    {
+      "key": "fast_model",
+      "type": "string",
+      "label": {
+        "en": "Fast model (optional)",
+        "fr": "Modèle rapide (facultatif)",
+        "de": "Schnelles Modell (optional)",
+        "es": "Modelo rápido (opcional)"
+      },
+      "description": {
+        "en": "Smaller model used to route each request. Leave empty to use the main model.",
+        "fr": "Modèle plus petit utilisé pour aiguiller chaque requête. Vide : le modèle principal est utilisé.",
+        "de": "Kleineres Modell zum Weiterleiten jeder Anfrage. Leer lassen, um das Hauptmodell zu nutzen.",
+        "es": "Modelo más pequeño para encaminar cada solicitud. Vacío: se usa el modelo principal."
+      },
+      "placeholder": {
+        "en": "e.g. Qwen/Qwen2.5-7B-Instruct",
+        "fr": "ex. Qwen/Qwen2.5-7B-Instruct",
+        "de": "z. B. Qwen/Qwen2.5-7B-Instruct",
+        "es": "p. ej. Qwen/Qwen2.5-7B-Instruct"
+      },
+      "required": false
+    },
+    {
+      "key": "provider_policy",
+      "type": "select",
+      "label": {
+        "en": "Provider selection",
+        "fr": "Choix du fournisseur",
+        "de": "Anbieterauswahl",
+        "es": "Selección de proveedor"
+      },
+      "description": {
+        "en": "How Hugging Face picks the provider serving the model (ignored if the model id already contains ':provider').",
+        "fr": "Comment Hugging Face choisit le fournisseur du modèle (ignoré si l'identifiant contient déjà ':fournisseur').",
+        "de": "Wie Hugging Face den Anbieter des Modells auswählt (ignoriert, wenn die ID bereits ':anbieter' enthält).",
+        "es": "Cómo elige Hugging Face el proveedor del modelo (se ignora si el ID ya contiene ':proveedor')."
+      },
+      "required": false,
+      "default": "fastest",
+      "options": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
+          "value": "fastest",
+          "label": {
+            "en": "Fastest",
+            "fr": "Le plus rapide",
+            "de": "Am schnellsten",
+            "es": "El más rápido"
+          }
+        },
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "value": "cheapest",
+          "label": {
+            "en": "Cheapest",
+            "fr": "Le moins cher",
+            "de": "Am günstigsten",
+            "es": "El más barato"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic (my Hugging Face preferences)",
+            "fr": "Automatique (mes préférences Hugging Face)",
+            "de": "Automatisch (meine Hugging-Face-Einstellungen)",
+            "es": "Automático (mis preferencias de Hugging Face)"
+          }
         }
       ]
-    }
-  ],
-  "widgets": [
+    },
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "temperature",
+      "type": "number",
+      "label": {
+        "en": "Temperature",
+        "fr": "Température",
+        "de": "Temperatur",
+        "es": "Temperatura"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Creativity of the answers, from 0 (precise) to 2 (creative).",
+        "fr": "Créativité des réponses, de 0 (précis) à 2 (créatif).",
+        "de": "Kreativität der Antworten, von 0 (präzise) bis 2 (kreativ).",
+        "es": "Creatividad de las respuestas, de 0 (preciso) a 2 (creativo)."
+      },
+      "required": false,
+      "default": 0.7,
+      "min": 0,
+      "max": 2
     }
   ]
 }

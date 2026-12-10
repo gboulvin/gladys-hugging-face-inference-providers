@@ -13,5 +13,11 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Hugging Face Inference integration, created from the Gladys JavaScript template.
+- AI provider (`type: "ai"`): Gladys chat completions are answered by any model of Hugging Face Inference Providers (access token, model, optional fast model for intent routing, provider policy, temperature).
+- Descriptions and texts in English, French, German and Spanish.
+
+### Removed
+
+- The template demo devices, weather driver, scene entries and widget (an AI provider has none).
 
 [Unreleased]: https://github.com/gboulvin/gladys-hugging-face-inference-providers/commits/main
